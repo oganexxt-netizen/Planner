@@ -883,7 +883,7 @@ let storageOK = true;
 function blankState(){
   return {
     v: 1,
-    house: { owner:'منار', name:'بيتنا', people:4 },
+    house: { owner:'', name:'بيتنا', people:4 },
     rooms: defaultRooms(),
     plan: {},            /* 'YYYY-MM-DD': { b:{n,done}, l:{...}, d:{...} } */
     shop: [],            /* {id, name, qty, unit, price, cat, bought, boughtAt, src} */
@@ -898,7 +898,7 @@ function load(){
     if (!raw) { S = blankState(); save(); return; }
     const d = JSON.parse(raw);
     S = Object.assign(blankState(), d);
-    S.house = Object.assign({owner:'منار', name:'بيتنا', people:4}, d.house||{});
+    S.house = Object.assign({owner:'', name:'بيتنا', people:4}, d.house||{});
     if (!Array.isArray(S.rooms) || !S.rooms.length) S.rooms = defaultRooms();
     if (!Array.isArray(S.shop)) S.shop = [];
     if (!Array.isArray(S.expenses)) S.expenses = [];
